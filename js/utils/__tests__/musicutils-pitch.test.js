@@ -419,6 +419,14 @@ describe("musicutils-pitch", () => {
                 expect(pitch.frequencyToPitch(hz, "just")).toEqual(["A", 0, 0]);
             }
         });
+        
+        it("keeps C-flat in the correct octave in 31-EDO", () => {
+        expect(pitch.frequencyToPitch(514.55, "equal31")).toEqual(["C♭",5,0]);
+        expect(pitch.frequencyToPitch(257.27, "equal31")).toEqual(["C♭",4,0]);
+        expect(pitch.frequencyToPitch(503.17, "equal31")[1]).toBe(4);
+        expect(pitch.frequencyToPitch(526.18, "equal31")).toEqual(["C",5,0]);
+    });
+});
 
         it("clamps frequencies below A0 and above C10 in both EDO and non-EDO temperaments", () => {
             expect(pitch.frequencyToPitch(10, "equal")).toEqual(["A", 0, 0]);
