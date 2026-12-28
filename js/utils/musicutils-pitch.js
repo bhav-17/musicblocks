@@ -225,11 +225,18 @@ var frequencyToPitch = (hz, temperament) => {
     const stepIndex = ((roundedSteps % currentEDO) + currentEDO) % currentEDO;
 
     if (currentEDO !== 12) {
-        const tableIndex = (stepIndex + aIndex) % currentEDO;
-        const pitchName = names[tableIndex];
-        const octaveNumber = Math.floor((roundedSteps + aIndex) / currentEDO);
-        return [pitchName, octaveNumber, cents];
-    }
+    const tableIndex = (stepIndex + aIndex) % currentEDO;
+    const pitchName = names[tableIndex];
+
+    // C♭ belongs to the octave above the corresponding B♯-side
+    // boundary in non-12 EDO pitch naming.
+    // Keep this consistent with numberToPitchSharp().
+    const octaveNumber =
+        Math.floor((roundedSteps + aIndex) / currentEDO) +
+        (pitchName === "C" + FLAT ? 1 : 0);
+
+    return [pitchName, octaveNumber, cents];
+}
 
     const pitchName = PITCHES[(stepIndex + aIndex) % 12];
     const octaveNumber = Math.floor((roundedSteps + aIndex) / 12);
